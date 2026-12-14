@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { ArrowLeft, Play, Pause, Volume2, VolumeX, Music2, Radio, Sparkles } from "lucide-react"
+import { ArrowLeft, Play, Pause, Volume2, VolumeX, Music2 } from "lucide-react"
 import { useMusic } from "./MusicProvider"
-import { SONG_META, FULL_LYRIC_SECTIONS } from "@/lib/songData"
+import { SONG_META, LYRIC_PARAGRAPHS } from "@/lib/songData"
 
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return "0:00"
@@ -36,7 +36,7 @@ export default function LyricsPageContent() {
 
   return (
     <section className="py-24 relative z-10 min-h-screen">
-      <div className="viscera-container">
+      <div className="viscera-container max-w-4xl">
         {/* Back Navigation */}
         <div
           className={`mb-8 transition-all duration-700 ${
@@ -52,187 +52,129 @@ export default function LyricsPageContent() {
           </Link>
         </div>
 
-        {/* Header */}
+        {/* Song Name & Personal Origin */}
         <div
-          className={`mb-12 transition-all duration-700 delay-100 ${
+          className={`mb-10 transition-all duration-700 delay-100 ${
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="viscera-tag mb-2">// 006 — SOUNDTRACK &amp; SYNCED LYRICS</div>
+          <div className="viscera-tag mb-2">// ORIGINAL TRACK — ABOUT ME &amp; MADE BY ME</div>
           <h1 className="font-syne text-4xl sm:text-6xl font-extrabold text-white uppercase tracking-tight mb-4">
             STILL <span className="text-[#ff3e00]">BECOMING</span>
           </h1>
           <div className="w-16 h-[2px] bg-[#ff3e00] mb-4"></div>
-          <p className="text-white/60 max-w-2xl text-sm sm:text-base leading-relaxed">
-            The official soundtrack of this portfolio. Every line below stays synced in real time—click any line to jump directly to that moment in the track.
+          <p className="text-white/70 max-w-2xl text-sm sm:text-base leading-relaxed">
+            This song is about my own journey and was made by me (<strong className="text-white">Harshavarthanar KS</strong>)—reflecting my mindset, persistence, and belief that nothing is impossible.
           </p>
         </div>
 
-        {/* Interactive Song Player Deck */}
+        {/* Compact Audio Player Bar */}
         <div
           data-audio-control="true"
-          className="border border-[#222222] bg-[#121212] p-6 sm:p-8 mb-12 sticky top-20 z-20 backdrop-blur-md shadow-2xl"
+          className="border border-[#222222] bg-[#121212]/95 p-5 sm:p-6 mb-10 sticky top-20 z-20 backdrop-blur-md shadow-2xl"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            {/* Song Title + Live Active Line */}
-            <div className="flex items-start sm:items-center gap-4 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4 min-w-0">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause song" : "Play song"}
-                className="w-14 h-14 bg-[#ff3e00] hover:bg-[#ff5722] text-white flex items-center justify-center shrink-0 transition-transform active:scale-95"
+                className="w-12 h-12 bg-[#ff3e00] hover:bg-[#ff5722] text-white flex items-center justify-center shrink-0 transition-transform active:scale-95"
               >
-                {isPlaying ? <Pause size={24} /> : <Play size={24} className="ml-0.5" />}
+                {isPlaying ? <Pause size={20} /> : <Play size={20} className="ml-0.5" />}
               </button>
 
               <div className="min-w-0">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#ff3e00]">
-                  <Radio size={12} className={isPlaying ? "animate-pulse" : ""} />
-                  <span>{SONG_META.title} // {currentLine.section}</span>
-                </div>
-                <p
-                  key={currentLine.id}
-                  className="lyric-line-enter font-syne font-bold text-base sm:text-xl text-white mt-1 truncate"
-                >
-                  {currentLine.text}
+                <p className="font-syne font-bold text-sm sm:text-base text-white uppercase tracking-wide truncate">
+                  {SONG_META.title}
                 </p>
-                <p className="font-mono text-[11px] text-white/40 mt-0.5">
-                  {SONG_META.subtitle} · {formatTime(currentTime)} / {formatTime(duration)}
+                <p className="font-mono text-[11px] text-white/50 truncate">
+                  {SONG_META.credit} · {formatTime(currentTime)} / {formatTime(duration)}
                 </p>
               </div>
             </div>
 
-            {/* Volume Controls */}
             <div className="flex items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={toggleMute}
                 aria-label={isMuted ? "Unmute" : "Mute"}
-                className="p-2.5 border border-[#2a2a2a] hover:border-[#ff3e00] text-white/80 hover:text-[#ff3e00] transition-colors"
+                className="p-2 border border-[#2a2a2a] hover:border-[#ff3e00] text-white/80 hover:text-[#ff3e00] transition-colors"
               >
-                {isMuted ? <VolumeX size={16} className="text-[#ff3e00]" /> : <Volume2 size={16} />}
+                {isMuted ? <VolumeX size={15} className="text-[#ff3e00]" /> : <Volume2 size={15} />}
               </button>
-              <div className="flex items-center gap-2">
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  value={isMuted ? 0 : volume}
-                  onChange={(e) => setVolume(parseFloat(e.target.value))}
-                  aria-label="Song volume"
-                  className="w-28 sm:w-36 accent-[#ff3e00] cursor-pointer"
-                />
-                <span className="font-mono text-xs text-white/50 w-9 text-right">
-                  {Math.round((isMuted ? 0 : volume) * 100)}%
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Seek Progress Bar */}
-          <div className="mt-6">
-            <div
-              role="slider"
-              aria-label="Seek song timeline"
-              aria-valuemin={0}
-              aria-valuemax={duration}
-              aria-valuenow={Math.floor(currentTime)}
-              tabIndex={0}
-              onClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect()
-                const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-                seekTo(pct * duration)
-              }}
-              className="w-full h-2 bg-[#222222] hover:h-3 transition-all cursor-pointer relative overflow-hidden"
-            >
-              <div
-                className="h-full bg-[#ff3e00] transition-all duration-150"
-                style={{ width: `${progress}%` }}
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={isMuted ? 0 : volume}
+                onChange={(e) => setVolume(parseFloat(e.target.value))}
+                aria-label="Song volume"
+                className="w-28 accent-[#ff3e00] cursor-pointer"
               />
             </div>
           </div>
+
+          {/* Seek Bar */}
+          <div
+            role="slider"
+            aria-label="Seek song timeline"
+            aria-valuemin={0}
+            aria-valuemax={duration}
+            aria-valuenow={Math.floor(currentTime)}
+            tabIndex={0}
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect()
+              const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+              seekTo(pct * duration)
+            }}
+            className="mt-4 w-full h-1.5 bg-[#222222] hover:h-2.5 transition-all cursor-pointer relative overflow-hidden"
+          >
+            <div
+              className="h-full bg-[#ff3e00] transition-all duration-150"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
         </div>
 
-        {/* Full Lyrics Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {FULL_LYRIC_SECTIONS.map((section, idx) => {
-            const isSectionActive = section.lines.some((l) => l.id === currentLine.id)
-            return (
-              <div
-                key={section.title}
-                className={`border p-6 transition-all duration-300 ${
-                  isSectionActive
-                    ? "border-[#ff3e00] bg-[#161210]"
-                    : "border-[#222222] bg-[#121212] hover:border-[#333333]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#222222]">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#ff3e00] font-bold">
-                    {String(idx + 1).padStart(2, "0")} // {section.title}
-                  </span>
-                  {isSectionActive && (
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-[#ff3e00]">
-                      <Sparkles size={11} />
-                      ACTIVE
-                    </span>
-                  )}
-                </div>
-
-                {section.note && (
-                  <p className="font-mono text-xs italic text-white/45 mb-3">
-                    *{section.note}*
+        {/* Usual Paragraph Lyrics Sheet */}
+        <div className="border border-[#222222] bg-[#121212] p-6 sm:p-10 space-y-7">
+          {LYRIC_PARAGRAPHS.map((paragraph) => (
+            <div key={paragraph.id} className="space-y-1.5">
+              {paragraph.lines.map((line) => {
+                const isActive = currentLine.id === line.id
+                return (
+                  <p
+                    key={line.id}
+                    onClick={() => seekTo(line.time)}
+                    data-audio-control="true"
+                    className={`cursor-pointer transition-all duration-200 text-base sm:text-lg leading-relaxed pl-3 border-l-2 ${
+                      isActive
+                        ? "border-l-[#ff3e00] text-white font-semibold"
+                        : "border-l-transparent text-white/65 hover:text-white hover:border-l-[#444444]"
+                    }`}
+                  >
+                    {line.text}
                   </p>
-                )}
-
-                <div className="space-y-2">
-                  {section.lines.map((line) => {
-                    const isActive = currentLine.id === line.id
-                    return (
-                      <button
-                        key={line.id}
-                        type="button"
-                        data-audio-control="true"
-                        onClick={() => seekTo(line.time)}
-                        className={`w-full text-left px-3 py-2 border-l-2 transition-all duration-200 flex items-baseline justify-between gap-3 group ${
-                          isActive
-                            ? "border-l-[#ff3e00] bg-[#ff3e00]/15 text-white font-semibold"
-                            : line.isNote
-                            ? "border-l-transparent text-white/45 italic hover:border-l-[#444444] hover:text-white/75"
-                            : "border-l-transparent text-white/75 hover:border-l-[#ff3e00]/60 hover:bg-white/5 hover:text-white"
-                        }`}
-                      >
-                        <span className={line.isNote ? "font-mono text-xs" : "font-syne text-sm sm:text-base"}>
-                          {line.text}
-                        </span>
-                        <span
-                          className={`font-mono text-[10px] shrink-0 ${
-                            isActive ? "text-[#ff3e00]" : "text-white/30 group-hover:text-white/60"
-                          }`}
-                        >
-                          {formatTime(line.time)}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            )
-          })}
+                )
+              })}
+            </div>
+          ))}
         </div>
 
-        {/* Footer Callout */}
-        <div className="mt-14 border border-[#222222] bg-[#121212] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        {/* Credit Footer */}
+        <div className="mt-10 border border-[#222222] bg-[#121212] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#ff3e00]/10 border border-[#ff3e00]/30 flex items-center justify-center text-[#ff3e00]">
-              <Music2 size={18} />
+            <div className="w-9 h-9 bg-[#ff3e00]/10 border border-[#ff3e00]/30 flex items-center justify-center text-[#ff3e00]">
+              <Music2 size={16} />
             </div>
             <div>
-              <h2 className="font-syne font-bold text-base uppercase text-white">
-                &ldquo;Nothing is impossible, as long as I believe.&rdquo;
-              </h2>
+              <p className="font-syne font-bold text-sm uppercase text-white">
+                {SONG_META.title}
+              </p>
               <p className="text-xs text-white/50 font-mono">
-                Track: STILL BECOMING · Synced across every page of Harshavarthanar KS&apos;s portfolio
+                {SONG_META.credit}
               </p>
             </div>
           </div>

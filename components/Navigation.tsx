@@ -143,11 +143,11 @@ export default function Navigation() {
               </button>
             </div>
 
-            {/* Clickable Synced Lyrics Display -> Navigates to /lyrics */}
+            {/* Clickable Synced Lyrics Display -> Navigates to /lyrics (lyrics only, no title) */}
             <Link
               href="/lyrics"
-              title={`${SONG_META.title} — Click to open full song & lyrics`}
-              className={`group flex items-center gap-2.5 px-3 py-1.5 border transition-all duration-300 min-w-0 max-w-[185px] sm:max-w-[240px] lg:w-[270px] xl:w-[325px] ${
+              title="Click to view full song & lyrics"
+              className={`group flex items-center gap-2.5 px-3 py-2 border transition-all duration-300 min-w-0 max-w-[185px] sm:max-w-[240px] lg:w-[270px] xl:w-[325px] ${
                 isLyricPage
                   ? "border-[#ff3e00] bg-[#ff3e00]/10"
                   : "border-[#2a2a2a] bg-[#121212]/90 hover:border-[#ff3e00] hover:bg-[#161616]"
@@ -155,14 +155,9 @@ export default function Navigation() {
             >
               <HeaderEqualizer active={eqActive} />
               <div className="min-w-0 flex-1 overflow-hidden">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-[#ff3e00] truncate">
-                    {SONG_META.title} · {currentLine.section}
-                  </span>
-                </div>
                 <p
                   key={currentLine.id}
-                  className="lyric-line-enter font-syne text-[11px] font-semibold text-white/90 group-hover:text-white truncate leading-tight"
+                  className="lyric-line-enter font-syne text-xs font-semibold text-white/90 group-hover:text-white truncate leading-tight"
                 >
                   {currentLine.text}
                 </p>

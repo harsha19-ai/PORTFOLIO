@@ -3,9 +3,9 @@ import AnimatedBackground from "@/components/AnimatedBackground"
 import LyricsPageContent from "@/components/LyricsPageContent"
 
 export const metadata: Metadata = {
-  title: "Still Becoming — Song & Synced Lyrics",
+  title: "Still Becoming — Original Song & Lyrics",
   description:
-    "Listen to 'Still Becoming', the official soundtrack of Harshavarthanar KS's portfolio, with real-time synchronized lyrics.",
+    "Listen to 'Still Becoming', an original song about Harshavarthanar KS and made by him, with live synced lyrics.",
   alternates: {
     canonical: "https://portfolioofharshavarthanar.vercel.app/lyrics",
   },

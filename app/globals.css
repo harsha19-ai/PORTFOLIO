@@ -394,3 +394,43 @@ body {
   text-transform: uppercase;
   color: var(--accent);
 }
+
+/* Synced Lyrics & Equalizer Animations */
+@keyframes lyricSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lyric-line-enter {
+  animation: lyricSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eqPulse 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.eq-bar-2 {
+  animation: eqPulse 0.65s ease-in-out 0.15s infinite;
+  transform-origin: bottom;
+}
+
+.eq-bar-3 {
+  animation: eqPulse 0.8s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}

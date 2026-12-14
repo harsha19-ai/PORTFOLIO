@@ -6,6 +6,8 @@ import Navigation from "@/components/Navigation"
 import Footer from "@/components/Footer"
 import ScrollProgress from "@/components/ScrollProgress"
 import PageTransition from "@/components/PageTransition"
+import { MusicProvider } from "@/components/MusicProvider"
+import AudioSuggestionToast from "@/components/AudioSuggestionToast"
 
 const syne = Syne({
   subsets: ["latin"],
@@ -236,13 +238,16 @@ export default function RootLayout({
       <body
         className={`${syne.variable} ${inter.variable} antialiased bg-[#0e0e0e] text-[#ffffff] min-h-screen relative selection:bg-[#ff3e00] selection:text-white`}
       >
-        <ScrollProgress />
-        <PageTransition />
-        <Navigation />
-        <div className="relative min-h-screen flex flex-col justify-between">
-          <div className="flex-grow">{children}</div>
-          <Footer />
-        </div>
+        <MusicProvider>
+          <ScrollProgress />
+          <PageTransition />
+          <Navigation />
+          <div className="relative min-h-screen flex flex-col justify-between">
+            <div className="flex-grow">{children}</div>
+            <Footer />
+          </div>
+          <AudioSuggestionToast />
+        </MusicProvider>
       </body>
     </html>
   )

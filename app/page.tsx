@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, Github, Linkedin, Mail, FileDown, Sparkles, Terminal, Award, BookOpen, Layers, Camera, ArrowRight } from "lucide-react"
+import { ArrowUpRight, Github, Linkedin, Mail, FileDown, Sparkles, Terminal, Award, BookOpen, Layers, Camera, ArrowRight, ShieldCheck, FileText } from "lucide-react"
+import { CERTIFICATIONS } from "@/lib/certificationsData"
 
 const heroPhotos = [
   {
@@ -347,28 +348,126 @@ export default function Home() {
               </div>
             </Link>
 
-            {/* Gateway 5: Contact */}
+            {/* Gateway 5: Certifications */}
             <Link
-              href="/contact"
-              className="border border-[#222222] bg-[#121212] p-8 hover:border-[#ff3e00] transition-all duration-300 group flex flex-col justify-between md:col-span-2 lg:col-span-2"
+              href="/certifications"
+              className="border border-[#222222] bg-[#121212] p-8 hover:border-[#ff3e00] transition-all duration-300 group flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex justify-between items-center text-xs font-mono text-[#ff3e00]">
-                  <span>05 // INITIATE</span>
+                  <span>05 // CREDENTIALS</span>
                   <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
                 </div>
                 <h3 className="font-syne font-bold text-2xl uppercase text-white group-hover:text-[#ff3e00] transition-colors">
-                  CONNECT & COLLABORATE
+                  CERTIFICATIONS &amp; HONORS
                 </h3>
-                <p className="text-xs text-white/60 leading-relaxed max-w-xl">
-                  Reach out directly for AI development, prompt optimizations, hackathon collaborations, or recruitment queries. Direct inbox & phone lines open.
+                <p className="text-xs text-white/60 leading-relaxed">
+                  Skylena Prompt Engineering internship, IIT NPTEL Elite certifications (IoT &amp; Data Analytics), hackathon recognitions, Simplilearn credentials, and co-authored books.
                 </p>
               </div>
               <div className="mt-8 pt-4 border-t border-[#222222] text-xs font-mono text-white/40 flex justify-between items-center">
-                <span>TEL: +91 63834 86678 · SOMANUR, COIMBATORE</span>
+                <span>10+ VERIFIED RECORDS</span>
+                <span className="text-[#ff3e00]">OPEN PAGE →</span>
+              </div>
+            </Link>
+
+            {/* Gateway 6: Contact */}
+            <Link
+              href="/contact"
+              className="border border-[#222222] bg-[#121212] p-8 hover:border-[#ff3e00] transition-all duration-300 group flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <div className="flex justify-between items-center text-xs font-mono text-[#ff3e00]">
+                  <span>06 // INITIATE</span>
+                  <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
+                </div>
+                <h3 className="font-syne font-bold text-2xl uppercase text-white group-hover:text-[#ff3e00] transition-colors">
+                  CONNECT &amp; COLLABORATE
+                </h3>
+                <p className="text-xs text-white/60 leading-relaxed">
+                  Reach out directly for AI development, prompt optimizations, hackathon collaborations, or recruitment queries. Direct inbox &amp; phone lines open.
+                </p>
+              </div>
+              <div className="mt-8 pt-4 border-t border-[#222222] text-xs font-mono text-white/40 flex justify-between items-center">
+                <span>SOMANUR, COIMBATORE</span>
                 <span className="text-[#ff3e00]">SEND MESSAGE →</span>
               </div>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CERTIFICATIONS & HONORS SHOWCASE ================= */}
+      <section className="viscera-section border-t border-[#222222] bg-[#0e0e0e]">
+        <div className="viscera-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="viscera-tag">// VERIFIED CREDENTIALS</span>
+              <h2 className="font-syne font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-white mt-2">
+                CERTIFICATIONS &amp; <span className="text-[#ff3e00]">PUBLICATIONS</span>
+              </h2>
+              <p className="text-white/60 text-sm sm:text-base mt-3 max-w-xl">
+                Official internship, IIT NPTEL Elite certifications, hackathon honors, Simplilearn specializations, and co-authored published books.
+              </p>
+            </div>
+            <Link href="/certifications" className="viscera-btn shrink-0 self-start md:self-auto">
+              <span>View All 10 Credentials</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {CERTIFICATIONS.slice(0, 6).map((cert) => (
+              <Link
+                key={cert.id}
+                href="/certifications"
+                className="group border border-[#222222] bg-[#121212] hover:border-[#ff3e00] transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              >
+                <div>
+                  <div className="relative aspect-[16/10] bg-[#0a0a0a] border-b border-[#222222] overflow-hidden">
+                    {cert.fileType === "image" ? (
+                      <img
+                        src={cert.fileUrl}
+                        alt={cert.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#161616] to-[#0b0b0b]">
+                        <div className="w-11 h-11 border border-[#ff3e00]/40 bg-[#ff3e00]/10 flex items-center justify-center text-[#ff3e00] mb-2.5">
+                          <FileText size={20} />
+                        </div>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#ff3e00]">
+                          OFFICIAL PDF CREDENTIAL
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute top-3 left-3 bg-[#0e0e0e]/90 border border-[#ff3e00]/50 px-2.5 py-1">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ff3e00]">
+                        {cert.badge}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6 space-y-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-white/45">
+                      <span>{cert.category}</span>
+                      <span>{cert.date}</span>
+                    </div>
+                    <h3 className="font-syne font-bold text-base sm:text-lg text-white group-hover:text-[#ff3e00] transition-colors leading-snug">
+                      {cert.title}
+                    </h3>
+                    <p className="font-mono text-[11px] text-white/55">{cert.issuer}</p>
+                  </div>
+                </div>
+                <div className="px-6 py-3 border-t border-[#222222] flex items-center justify-between text-[11px] font-mono text-white/45">
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck size={12} className="text-[#ff3e00]" />
+                    <span>VERIFIED</span>
+                  </span>
+                  <span className="text-[#ff3e00]">INSPECT →</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

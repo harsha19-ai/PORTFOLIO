@@ -12,6 +12,7 @@ const navLinks = [
   { name: "About", href: "/about" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "Skills", href: "/skills" },
+  { name: "Certifications", href: "/certifications" },
   { name: "Services", href: "/services" },
   { name: "Contact", href: "/contact" },
 ]
@@ -60,7 +61,7 @@ export default function Navigation() {
       >
         <div className="w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-3 lg:gap-4">
           {/* Left-shifted Group: Logo + Nav Links + CTAs */}
-          <div className="flex items-center gap-4 lg:gap-6 xl:gap-8 min-w-0">
+          <div className="flex items-center gap-4 xl:gap-6 min-w-0">
             {/* Brutalist Logo */}
             <Link
               href="/"
@@ -73,14 +74,14 @@ export default function Navigation() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <ul className="hidden lg:flex items-center gap-4 xl:gap-6 list-none">
+            <ul className="hidden lg:flex items-center gap-3 xl:gap-4 list-none">
               {navLinks.map((item) => {
                 const isActive = pathname === item.href
                 return (
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className={`font-syne text-[11px] xl:text-xs uppercase tracking-widest transition-colors duration-200 relative py-1 group whitespace-nowrap ${
+                      className={`font-syne text-[10px] xl:text-[11px] uppercase tracking-wider xl:tracking-widest transition-colors duration-200 relative py-1 group whitespace-nowrap ${
                         isActive ? "text-[#ff3e00] font-bold" : "text-white/70 hover:text-white"
                       }`}
                     >
@@ -147,7 +148,7 @@ export default function Navigation() {
             <Link
               href="/lyrics"
               title="Click to view full song & lyrics"
-              className={`group flex items-center gap-2.5 px-3 py-2 border transition-all duration-300 min-w-0 max-w-[185px] sm:max-w-[240px] lg:w-[270px] xl:w-[325px] ${
+              className={`group flex items-center gap-2.5 px-3 py-2 border transition-all duration-300 min-w-0 max-w-[180px] sm:max-w-[220px] lg:w-[215px] xl:w-[285px] ${
                 isLyricPage
                   ? "border-[#ff3e00] bg-[#ff3e00]/10"
                   : "border-[#2a2a2a] bg-[#121212]/90 hover:border-[#ff3e00] hover:bg-[#161616]"
